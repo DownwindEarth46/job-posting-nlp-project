@@ -5,6 +5,8 @@ import pandas as pd
 INPUT_FILE = 'postings.csv'
 LABEL_COLUMN = 'formatted_experience_level'
 POSITIVE_LABELS = ['Entry level']
+DevSetPCT = 0.1
+TestSetPCT = 0.1
 
 COLUMNS = [
     'job_id',
@@ -16,7 +18,7 @@ COLUMNS = [
 ]
 
 postings = pd.read_csv(INPUT_FILE, usecols=COLUMNS)
-print("Rows loaded:", len(postings))
+print(f"Number of postings before cleaning: {len(postings)}")
 
 # Create labels
 postings = postings.dropna(subset=[LABEL_COLUMN, 'description'])
@@ -26,8 +28,6 @@ postings['label'] = (
     .isin(POSITIVE_LABELS)
     .astype(int)
 )
-
-print("Rows after removing missing labels:", len(postings))
 
 def strip_html(text):
     text = re.sub(
@@ -42,16 +42,21 @@ def strip_html(text):
 def replace_urls_emails(text):
     text = re.sub(
         r'(https?://|www\.)\S+',
-        ' <URL> ',
+        ' urltoken ',
         text
     )
 
     text = re.sub(
         r'\S+@\S+\.\w+',
-        ' <EMAIL> ',
+        ' emailtoken ',
         text
     )
 
+    return text
+
+def split_headings(text):
+    text = re.sub(r'([a-z])([A-Z])', r'\1 \2', text)
+    text = re.sub(r'([a-z][.:!?;])([A-Z])', r'\1 \2', text)
     return text
 
 def clean_text(text):
@@ -63,6 +68,7 @@ def clean_text(text):
 
     text = strip_html(text)
     text = replace_urls_emails(text)
+    text = split_headings(text)
 
     text = text.lower()
 
@@ -88,12 +94,7 @@ labels_per_description = (
     .transform('nunique')
 )
 
-conflicting = labels_per_description > 2
-
-print(
-    "Rows dropped for conflicting labels:",
-    conflicting.sum()
-)
+conflicting = labels_per_description > 1
 
 postings = postings[~conflicting]
 
@@ -102,11 +103,6 @@ before = len(postings)
 
 postings = postings.drop_duplicates(
     subset=['description_clean']
-)
-
-print(
-    "Duplicate rows dropped:",
-    before - len(postings)
 )
 
 # Save
@@ -123,8 +119,10 @@ postings[OUTPUT_COLUMNS].to_csv(
     index=False
 )
 
-print(
-    f"Saved postings_clean.csv: "
-    f"{len(postings)} rows, "
-    f"{postings['label'].mean():.1%} entry level"
-)
+dev_set_size = int(len(postings) * DevSetPCT)
+test_set_size = int(len(postings) * TestSetPCT)
+
+print(f"Number of postings after cleaning: {len(postings)}")
+print(f"Size of training set: {len(postings) - dev_set_size - test_set_size}")
+print(f"Size of development set: {dev_set_size}")
+print(f"Size of test set: {test_set_size}")

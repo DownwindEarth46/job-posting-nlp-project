@@ -219,6 +219,5 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-.postings.zip
-.postings.csv
-.postings_clean.csv
+postings.csv
+postings_clean.csv
