@@ -1,0 +1,6 @@
+Model,Accuracy,Precision,Recall,F1
+Linear SVM,0.85,0.789,0.811,0.8
+Logistic regression,0.88,0.857,0.811,0.833
+Naive Bayes,0.85,0.824,0.757,0.789
+Gemma zero-shot,0.74,0.634,0.703,0.667
+Gemma few-shot,0.81,0.737,0.757,0.747
