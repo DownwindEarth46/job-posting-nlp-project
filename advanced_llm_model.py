@@ -15,7 +15,7 @@ data = pd.read_csv("postings_clean.csv")
 test_size = int(0.1 * len(data))
 rest, test = train_test_split(data, test_size=test_size, random_state=9)
 train, dev = train_test_split(rest, test_size=test_size, random_state=9)
-test = dev.sample(n=100, random_state=9).copy()
+# test = dev.sample(n=100, random_state=9).copy()
 load_dotenv()
 client = openai.OpenAI(
     api_key=os.environ["SCI_LLM_API_KEY"], base_url="https://ol.sci.pitt.edu"

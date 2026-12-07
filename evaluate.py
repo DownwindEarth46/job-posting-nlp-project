@@ -7,7 +7,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.svm import LinearSVC
 
-# Same split as the other scripts, so the baselines train on the same data
+
 data = pd.read_csv("postings_clean.csv")
 test_size = int(0.1 * len(data))
 rest, test = train_test_split(data, test_size=test_size, random_state=9)
@@ -24,10 +24,10 @@ postings = postings.merge(
     on="job_id",
 )
 
-# Keep only postings both LLMs gave a usable answer for
+# only postings both LLMs gave a usable answer for
 postings = postings[(postings["Gemma zero-shot"] != -1) & (postings["Gemma few-shot"] != -1)]
 
-# Baselines, predicting on the same postings
+# baselines
 vectorizer = TfidfVectorizer(min_df=5)
 train_features = vectorizer.fit_transform(train["text"])
 features = vectorizer.transform(postings["text"])
