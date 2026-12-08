@@ -1,0 +1,8 @@
+Companies,Postings,Entry share,Model,Accuracy,Precision,Recall,F1,FP,FN
+not in train,852,0.2265,Majority class,0.7735,0.0,0.0,0.0,0,193
+not in train,852,0.2265,Linear SVM,0.8099,0.5742,0.6218,0.597,89,73
+not in train,852,0.2265,Gemma few-shot,0.7911,0.5339,0.6114,0.57,103,75
+seen in train,7173,0.3817,Majority class,0.6183,0.0,0.0,0.0,0,2738
+seen in train,7173,0.3817,Linear SVM,0.8432,0.8004,0.7849,0.7926,536,589
+seen in train,7173,0.3817,Gemma few-shot,0.727,0.6271,0.7027,0.6628,1144,814
+seen in train,7173,0.3817,Company prior (train majority),0.7241,0.6223,0.7053,0.6612,1172,807

@@ -1,0 +1,7 @@
+formatted_experience_level,Postings,Logistic regression,Linear SVM,Gemma zero-shot,Gemma few-shot
+Internship,145,0.2483,0.1793,0.9655,0.9586
+Entry level,2931,0.7335,0.7741,0.7039,0.6967
+Associate,856,0.1636,0.1846,0.3727,0.3364
+Mid-Senior level,3663,0.1005,0.1168,0.2427,0.2222
+Director,318,0.0189,0.0314,0.0126,0.0031
+Executive,112,0.0357,0.0268,0.0982,0.0446

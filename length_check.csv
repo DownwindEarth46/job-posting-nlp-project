@@ -1,0 +1,5 @@
+"Over 6,000 chars",Postings,Entry share,Model,Accuracy,Precision,Recall,F1,FP,FN
+False,6795,0.379,Linear SVM,0.838,0.7886,0.7821,0.7853,540,561
+False,6795,0.379,Gemma few-shot,0.7313,0.6282,0.7126,0.6678,1086,740
+True,1230,0.2894,Linear SVM,0.8488,0.75,0.7163,0.7328,85,101
+True,1230,0.2894,Gemma few-shot,0.748,0.5625,0.5815,0.5718,161,149

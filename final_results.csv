@@ -1,0 +1,10 @@
+Model,Accuracy,Precision,Recall,F1,FP,FN
+Majority class,0.6348,0.0,0.0,0.0,0,2931
+Naive Bayes,0.7667,0.6945,0.6452,0.6689,832,1040
+Naive Bayes +bigrams,0.7843,0.803,0.5425,0.6475,390,1341
+Logistic regression,0.8336,0.7951,0.7335,0.7631,554,781
+Logistic regression +bigrams,0.8432,0.8151,0.7383,0.7748,491,767
+Linear SVM,0.8396,0.784,0.7741,0.7791,625,662
+Linear SVM +bigrams,0.8627,0.823,0.795,0.8087,501,601
+Gemma zero-shot,0.722,0.6022,0.7039,0.649,1363,868
+Gemma few-shot,0.7338,0.6209,0.6967,0.6566,1247,889

@@ -1,0 +1,7 @@
+Model,Accuracy,Precision,Recall,F1
+Linear SVM,0.8273,0.7915,0.7395,0.7646
+Logistic regression,0.83,0.8111,0.7194,0.7625
+Naive Bayes,0.765,0.7207,0.6212,0.6673
+Linear SVM +bigrams,0.854,0.8277,0.7766,0.8014
+Logistic regression +bigrams,0.8415,0.8316,0.73,0.7775
+Naive Bayes +bigrams,0.7792,0.8228,0.5325,0.6466

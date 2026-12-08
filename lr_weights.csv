@@ -1,0 +1,121 @@
+model,feature,weight
+Logistic regression,coordinator,6.163568497545407
+Logistic regression,lpn,5.7391816879476485
+Logistic regression,assistant,5.497087996448874
+Logistic regression,associate,5.34374150626033
+Logistic regression,technician,5.314068487528484
+Logistic regression,dice,5.04658813018855
+Logistic regression,entry,4.926983832876983
+Logistic regression,cna,4.630992186659276
+Logistic regression,clerk,4.537339338458794
+Logistic regression,specialist,4.402686637993172
+Logistic regression,worker,4.010487622235399
+Logistic regression,operator,3.987136095056185
+Logistic regression,teacher,3.940410485176916
+Logistic regression,therapist,3.922930354314637
+Logistic regression,aide,3.5068832925557225
+Logistic regression,practical,3.3584943337159694
+Logistic regression,diploma,3.0827948364711912
+Logistic regression,licensed,2.8755909822819845
+Logistic regression,merchandiser,2.8278928654815214
+Logistic regression,qualifications,2.7936440609794184
+Logistic regression,lvn,2.7097270669735116
+Logistic regression,laurels,2.700515723956142
+Logistic regression,ciena,2.623883866626254
+Logistic regression,tradesmen,2.6118281132812897
+Logistic regression,29463,2.5690312007991127
+Logistic regression,instructions,2.5594544114368283
+Logistic regression,laurel,2.5589889231659715
+Logistic regression,odoo,2.5488733400321717
+Logistic regression,attendant,2.5375947833759063
+Logistic regression,member,2.4770941674510483
+Logistic regression,senior,-13.194576674689618
+Logistic regression,sr,-9.279088010046335
+Logistic regression,intern,-8.945547570561159
+Logistic regression,manager,-8.311238395597798
+Logistic regression,lead,-8.059214802191036
+Logistic regression,rn,-7.416757647014109
+Logistic regression,director,-6.567791339507513
+Logistic regression,technologist,-5.961933008495369
+Logistic regression,consultant,-5.830893923315197
+Logistic regression,supervisor,-5.680704424492689
+Logistic regression,executive,-5.590631791532863
+Logistic regression,architect,-4.73881874009613
+Logistic regression,trainee,-4.4980899666787275
+Logistic regression,nurse,-4.433463095606194
+Logistic regression,years,-4.32907628491056
+Logistic regression,oversee,-4.299616206077497
+Logistic regression,volunteer,-4.290209513854607
+Logistic regression,experience,-4.193242494316076
+Logistic regression,apprentice,-4.0897726384234465
+Logistic regression,registered,-3.7770508190033327
+Logistic regression,supervise,-3.676886400404451
+Logistic regression,coach,-3.6741804350957805
+Logistic regression,counselor,-3.544319786244151
+Logistic regression,coaching,-3.542412155515462
+Logistic regression,leadership,-3.4524635166057465
+Logistic regression,supervisory,-3.132271194229335
+Logistic regression,comcast,-3.1110522072028597
+Logistic regression,nestlé,-3.083987930326196
+Logistic regression,inspector,-3.041415190491575
+Logistic regression,advisor,-3.002710439574263
+Logistic regression +bigrams,coordinator,7.785221399622795
+Logistic regression +bigrams,technician,6.5906179041837385
+Logistic regression +bigrams,assistant,5.882956569672444
+Logistic regression +bigrams,specialist,5.642479082834394
+Logistic regression +bigrams,associate,5.642053066349102
+Logistic regression +bigrams,entry level,5.249011969556644
+Logistic regression +bigrams,lpn,4.98847802163487
+Logistic regression +bigrams,entry,4.554100892554431
+Logistic regression +bigrams,therapist,4.13492398031417
+Logistic regression +bigrams,clerk,3.7931725472376883
+Logistic regression +bigrams,operator,3.6876299425701617
+Logistic regression +bigrams,teacher,3.6469999817350316
+Logistic regression +bigrams,nursing assistant,3.360002915172044
+Logistic regression +bigrams,medical assistant,3.2802906839777357
+Logistic regression +bigrams,worker,3.275657693909118
+Logistic regression +bigrams,cna,3.2405505753901953
+Logistic regression +bigrams,licensed practical,3.183371421636331
+Logistic regression +bigrams,staff accountant,3.16194293165314
+Logistic regression +bigrams,sales associate,2.9169361805553335
+Logistic regression +bigrams,practical nurse,2.915233279773413
+Logistic regression +bigrams,licensed,2.799685997150774
+Logistic regression +bigrams,engineer,2.7991616707704234
+Logistic regression +bigrams,aide,2.6098159661609857
+Logistic regression +bigrams,tech,2.5979332899718095
+Logistic regression +bigrams,high school,2.543503950636491
+Logistic regression +bigrams,dice,2.5126182625055327
+Logistic regression +bigrams,certified nursing,2.4712672587943887
+Logistic regression +bigrams,practical,2.445824235769554
+Logistic regression +bigrams,financial analyst,2.3536235856064858
+Logistic regression +bigrams,sales representative,2.3220123538004183
+Logistic regression +bigrams,senior,-13.051957934498502
+Logistic regression +bigrams,manager,-10.126272387882324
+Logistic regression +bigrams,rn,-8.198464125527808
+Logistic regression +bigrams,lead,-8.068580473506577
+Logistic regression +bigrams,intern,-7.964980012707347
+Logistic regression +bigrams,sr,-7.329320864719527
+Logistic regression +bigrams,director,-6.133308997138534
+Logistic regression +bigrams,technologist,-6.123442469705861
+Logistic regression +bigrams,supervisor,-5.9440416880042175
+Logistic regression +bigrams,registered nurse,-5.436788431491383
+Logistic regression +bigrams,executive,-5.134907527946035
+Logistic regression +bigrams,consultant,-5.036777469952512
+Logistic regression +bigrams,nurse,-4.355328259814977
+Logistic regression +bigrams,experience,-4.328678752076376
+Logistic regression +bigrams,architect,-4.038440985851801
+Logistic regression +bigrams,leadership,-3.9842588643555805
+Logistic regression +bigrams,service representative,-3.9328713604734524
+Logistic regression +bigrams,oversee,-3.7274888379242115
+Logistic regression +bigrams,years,-3.717906384167374
+Logistic regression +bigrams,registered,-3.4685554432895844
+Logistic regression +bigrams,volunteer,-3.3712743707322756
+Logistic regression +bigrams,manage,-3.3644326258066357
+Logistic regression +bigrams,management,-3.2568421659695184
+Logistic regression +bigrams,supervise,-3.1346780895821182
+Logistic regression +bigrams,internship,-2.9750722729981556
+Logistic regression +bigrams,executive assistant,-2.9363329335468946
+Logistic regression +bigrams,coach,-2.9073328387614272
+Logistic regression +bigrams,years of,-2.8874220616257196
+Logistic regression +bigrams,business,-2.8716494301292412
+Logistic regression +bigrams,trainee,-2.8526178423303397

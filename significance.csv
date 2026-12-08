@@ -1,0 +1,8 @@
+System A,System B,Only A right,Only B right,p-value
+Gemma few-shot,Gemma zero-shot,399,304,0.00038498158356129386
+Linear SVM,Logistic regression,340,292,0.061459441549489735
+Linear SVM,Gemma few-shot,1397,548,3.750915108332128e-85
+Logistic regression,Gemma few-shot,1211,410,9.941172691350019e-92
+Naive Bayes,Gemma few-shot,886,622,1.12465237463206e-11
+Linear SVM +bigrams,Linear SVM,394,209,4.280440189019253e-14
+Logistic regression +bigrams,Logistic regression,203,126,2.577152691642464e-05
