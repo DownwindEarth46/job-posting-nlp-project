@@ -1,10 +1,24 @@
-"""Final evaluation and error analysis on the test set."""
+"""Final evaluation and error analysis on the test set.
+
+Run from the project root after export_predictions.py. It makes no API calls
+and needs only all_predictions.csv, fewshot_predictions.csv (for the posting
+text), lr_weights.csv and dev_scores.csv. Every number in the report's
+Discussion, Future Work, Limitations and Appendices comes from its output.
+It writes:
+  final_results.csv       accuracy, precision, recall, F1, FP, FN per system
+  errors_by_level.csv     share predicted entry level by LinkedIn level
+  errors_by_years.csv     share predicted entry level by years of experience asked
+  company_check.csv       seen vs. unseen companies
+  length_check.csv        postings over vs. under Gemma's 6,000-character cutoff
+  error_samples.csv       random false positives and negatives to read by hand
+  final_comparison.png    precision, recall and F1 per system
+  errors_by_level.png     share predicted entry level by LinkedIn level
+"""
 import re
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from scipy.stats import binomtest
 from sklearn.metrics import accuracy_score, precision_recall_fscore_support
 
 BEST_BASELINE = "Linear SVM"  # the baseline reported in the results table
@@ -54,32 +68,7 @@ print(results.round(3).to_string())
 results.round(4).to_csv("final_results.csv")
 
 
-# 2. McNemar's exact test: b = postings only the first system gets right,
-#    c = postings only the second gets right; under H0, b ~ Binomial(b + c, 0.5)
-def mcnemar(first, second):
-    right_1 = data[first] == data["label"]
-    right_2 = data[second] == data["label"]
-    b = int((right_1 & ~right_2).sum())
-    c = int((~right_1 & right_2).sum())
-    return {"System A": first, "System B": second, "Only A right": b,
-            "Only B right": c, "p-value": binomtest(b, b + c, 0.5).pvalue}
-
-
-pairs = [
-    ("Gemma few-shot", "Gemma zero-shot"),
-    ("Linear SVM", "Logistic regression"),
-    ("Linear SVM", "Gemma few-shot"),
-    ("Logistic regression", "Gemma few-shot"),
-    ("Naive Bayes", "Gemma few-shot"),
-    ("Linear SVM +bigrams", "Linear SVM"),
-    ("Logistic regression +bigrams", "Logistic regression"),
-]
-significance = pd.DataFrame([mcnemar(a, b) for a, b in pairs])
-print("\nMcNemar tests:")
-print(significance.to_string(index=False))
-significance.to_csv("significance.csv", index=False)
-
-# 3. Share of postings predicted entry level, by the employer's LinkedIn level
+# 2. Share of postings predicted entry level, by the employer's LinkedIn level
 focus = ["Logistic regression", BEST_BASELINE, "Gemma zero-shot", BEST_LLM]
 by_level = data.groupby("formatted_experience_level")[focus].mean().reindex(LEVELS)
 by_level.insert(0, "Postings", data["formatted_experience_level"].value_counts().reindex(LEVELS))
@@ -91,7 +80,7 @@ for name in [BEST_BASELINE, BEST_LLM]:
     print(f"{name} false positives by level:",
           fp["formatted_experience_level"].value_counts().to_dict())
 
-# 4. Years of experience the posting asks for (simple heuristic: the smallest
+# 3. Years of experience the posting asks for (simple heuristic: the smallest
 #    "N years ... experience" it states; misses some phrasings)
 WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
          "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
@@ -141,7 +130,7 @@ print(f"{BEST_LLM} false negatives asking for 2+ years: "
 print("Entry-level postings asking for 3+ years: "
       f"{((data['label'] == 1) & (data['min_years'] >= 3)).sum()} of {data['label'].sum()}")
 
-# 5. Companies: seen in train or not, and how far a company's habit alone goes
+# 4. Companies: seen in train or not
 data["company_seen"] = data["company_train_postings"] > 0
 rows = []
 for seen, group in data.groupby("company_seen"):
@@ -149,23 +138,10 @@ for seen, group in data.groupby("company_seen"):
         rows.append({"Companies": "seen in train" if seen else "not in train",
                      "Postings": len(group), "Entry share": group["label"].mean(),
                      "Model": name, **scores(group["label"], group[name])})
-seen = data[data["company_seen"]]
-prior = (seen["company_train_entry_share"] >= 0.5).astype(int)
-rows.append({"Companies": "seen in train", "Postings": len(seen),
-             "Entry share": seen["label"].mean(),
-             "Model": "Company prior (train majority)", **scores(seen["label"], prior)})
 company = pd.DataFrame(rows)
 print("\nSeen vs. unseen companies:")
 print(company.round(3).to_string(index=False))
 company.round(4).to_csv("company_check.csv", index=False)
-
-entry_seen = data[(data["label"] == 1) & data["company_seen"]].copy()
-entry_seen["Company's train entry share"] = pd.cut(
-    entry_seen["company_train_entry_share"], [-0.01, 0.2, 0.5, 0.8, 1.0]
-)
-print("\nRecall on entry-level postings, by how often the company used Entry level in train:")
-print(entry_seen.groupby("Company's train entry share", observed=True)
-      [[BEST_BASELINE, BEST_LLM]].mean().round(3).to_string())
 
 worst = gemma_fp["company_name"].value_counts().head(5)
 print(f"\nCompanies with the most {BEST_LLM} false positives:")
@@ -175,7 +151,7 @@ for name, count in worst.items():
           f"accuracy {BEST_BASELINE} {(group[BEST_BASELINE] == group['label']).mean():.2f}, "
           f"{BEST_LLM} {(group[BEST_LLM] == group['label']).mean():.2f}")
 
-# 6. Postings longer than the 6,000 characters Gemma saw
+# 5. Postings longer than the 6,000 characters Gemma saw
 data["over_6000_chars"] = data["text"].str.len() > 6000
 rows = []
 for long, group in data.groupby("over_6000_chars"):
@@ -188,13 +164,13 @@ print("\nLength check:")
 print(length.round(3).to_string(index=False))
 length.round(4).to_csv("length_check.csv", index=False)
 
-# 7. Overlap between the best baseline's and best LLM's errors
+# 6. Overlap between the best baseline's and best LLM's errors
 wrong_base = data[BEST_BASELINE] != data["label"]
 wrong_llm = data[BEST_LLM] != data["label"]
 print(f"\nBoth wrong: {(wrong_base & wrong_llm).sum()}, only {BEST_BASELINE} wrong: "
       f"{(wrong_base & ~wrong_llm).sum()}, only {BEST_LLM} wrong: {(~wrong_base & wrong_llm).sum()}")
 
-# 8. Random errors to read by hand
+# 7. Random errors to read by hand
 samples = []
 for name in [BEST_BASELINE, BEST_LLM]:
     for kind, mask in [("false positive", (data["label"] == 0) & (data[name] == 1)),
@@ -206,7 +182,7 @@ columns = ["system", "error", "job_id", "company_name", "formatted_experience_le
 pd.concat(samples)[columns].assign(text=lambda d: d["text"].str[:1500]).to_csv(
     "error_samples.csv", index=False)
 
-# 9. Other counts quoted in the report
+# 8. Other counts quoted in the report
 print(f"\nTest postings with no company name: {data['company_name'].isna().sum()}")
 llm_fp = data[(data["label"] == 0) & (data[BEST_LLM] == 1)]
 print(f"{BEST_LLM} predicted entry level for {int(data[BEST_LLM].sum())} postings "
@@ -248,7 +224,7 @@ for model, group in weights.groupby("model"):
 print("\nDev-set scores (saved to 4 decimals by export_predictions.py):")
 print(pd.read_csv("dev_scores.csv").to_string(index=False))
 
-# 10. Figures (saved to files, not shown in a window)
+# 9. Figures (saved to files, not shown in a window)
 # Same five systems as the report's results table
 report_systems = ["Linear SVM", "Logistic regression", "Naive Bayes", "Gemma zero-shot", BEST_LLM]
 chart = results.loc[report_systems, ["Precision", "Recall", "F1"]]
@@ -270,6 +246,6 @@ plt.title("Predicted entry level by LinkedIn experience level (test set)")
 plt.tight_layout()
 plt.savefig("errors_by_level.png", dpi=200)
 plt.close()
-print("\nWrote final_results.csv, significance.csv, errors_by_level.csv, errors_by_years.csv, "
+print("\nWrote final_results.csv, errors_by_level.csv, errors_by_years.csv, "
       "company_check.csv, length_check.csv, error_samples.csv, final_comparison.png, "
       "errors_by_level.png")

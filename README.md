@@ -15,7 +15,7 @@ and place it in the project root.
 - `advanced_llm_model.py`: same as `llm_model.py` but few shot (four labeled examples from the training set), and saves `fewshot_predictions.csv`.
 - `evaluate.py`: compares the three baselines and both Gemma runs on the test set and saves `comparison.csv` and `comparison.png`.
 - `export_predictions.py`: retrains the baselines with and without bigrams and saves every model's test-set predictions to `all_predictions.csv`, plus `lr_weights.csv` and `dev_scores.csv`.
-- `error_analysis.py`: runs the significance tests and error analysis for the report and saves the results as CSVs and two charts.
+- `error_analysis.py`: runs the error analysis for the report and saves the results as CSVs and two charts.
 
 ## How to run
 ```bash
